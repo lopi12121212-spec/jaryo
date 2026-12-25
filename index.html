@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="theme-color" content="#0a6a3f">
+<title>만들어준영 자료실</title><meta name="description" content="그대로 붙여 넣는 AI 프롬프트와 직접 만든 무료 도구">
+<style>
+:root{--g:#0a6a3f;--y:#f6b911;--ink:#17201b;--sub:#57615b;--line:#d9dfd8;--bg:#f3f5f1}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:560px;margin:0 auto;padding:0 20px}header{background:var(--g);color:#fff;padding:max(26px,env(safe-area-inset-top)) 0 26px}
+h1{font-size:32px;line-height:1.24;letter-spacing:-.035em;font-weight:800}header p{margin-top:8px}h2{font-size:22px;letter-spacing:-.03em;margin:34px 0 10px}
+.tools{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools a{display:flex;align-items:center;min-height:56px;padding:8px 14px;background:var(--y);color:var(--ink);border-radius:10px;text-decoration:none;font-weight:700;line-height:1.3}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0;scroll-margin-top:12px}summary{list-style:none;cursor:pointer;min-height:58px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:18px;line-height:1.35}summary::-webkit-details-marker{display:none}summary:after{content:"";flex:none;width:9px;height:9px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-5px}details[open] summary:after{transform:rotate(225deg);margin-top:5px}
+.b{padding:0 16px 18px}h3{font-size:16px;margin:20px 0 6px}pre{white-space:pre-wrap;font:inherit;font-size:16px;background:var(--bg);border-radius:10px;padding:14px}
+button{font:inherit;font-weight:700;width:100%;min-height:50px;margin-top:8px;border:0;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer;touch-action:manipulation}.n{font-size:15px;color:var(--sub);margin-top:14px}
+:focus-visible{outline:3px solid #0b57a4;outline-offset:2px}footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));font-size:15px;color:var(--sub)}footer a{color:inherit}
+</style></head><body>
+<header><div class="in"><h1>만들어준영 자료실</h1><p>복사해서 ChatGPT, Claude, Gemini에 붙여 넣으세요. [ ] 안은 내 상황으로 바꾸면 돼요.</p></div></header>
+<main class="in"><h2>프롬프트</h2><div id="l"></div>
+<h2>바로 쓰는 도구</h2><ul class="tools"><li><a href="https://lopi12121212-spec.github.io/pilgi/">운전면허 필기</a></li><li><a href="https://lopi12121212-spec.github.io/silgi/">운전면허 실기 채점</a></li><li><a href="https://lopi12121212-spec.github.io/alba/">알바비 계산</a></li><li><a href="https://lopi12121212-spec.github.io/gongmo/">공모전 찾기</a></li></ul>
+<footer>AI의 답은 틀릴 수 있어요. 중요한 것은 원문을 확인하세요.<span id="ig"></span></footer></main>
+<script src="data.js"></script><script>
+/* 계정을 만들면 여기에 아이디를 적는다. 비어 있으면 화면에 나오지 않는다. */
+const INSTAGRAM='';
+const e=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+document.querySelector('#l').innerHTML=D.map(d=>`<details id="${d.id}"><summary>${d.t}</summary><div class="b"><p>${d.s}</p>${d.p.map(([h,t])=>`<h3>${h}</h3><pre>${e(t)}</pre><button data-c>복사하기</button>`).join('')}${d.n?`<p class="n">${d.n}</p>`:''}</div></details>`).join('');
+const go=()=>{const x=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(x&&x.tagName==='DETAILS'){x.open=true;x.scrollIntoView()}};addEventListener('hashchange',go);go();
+document.addEventListener('click',async v=>{const b=v.target.closest('[data-c]');if(!b)return;const p=b.previousElementSibling;let ok=true;try{await navigator.clipboard.writeText(p.textContent)}catch(_){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}b.textContent=ok?'복사했어요':'위 글을 길게 눌러 복사하세요';clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='복사하기',2500)});
+if(INSTAGRAM)document.querySelector('#ig').innerHTML=`<br><a href="https://www.instagram.com/${encodeURIComponent(INSTAGRAM)}/">@${INSTAGRAM.replace(/[^\w.]/g,'')}</a>`;
+</script></body></html>
