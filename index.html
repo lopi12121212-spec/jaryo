@@ -19,7 +19,7 @@ button{font:inherit;font-weight:700;width:100%;min-height:50px;margin-top:8px;bo
 <footer>AI의 답은 틀릴 수 있어요. 중요한 것은 원문을 확인하세요.<span id="ig"></span></footer></main>
 <script src="data.js"></script><script>
 /* 계정을 만들면 여기에 아이디를 적는다. 비어 있으면 화면에 나오지 않는다. */
-const INSTAGRAM='';
+const INSTAGRAM='junyeong.makes';
 const e=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
 document.querySelector('#l').innerHTML=D.map(d=>`<details id="${d.id}"><summary>${d.t}</summary><div class="b"><p>${d.s}</p>${d.p.map(([h,t])=>`<h3>${h}</h3><pre>${e(t)}</pre><button data-c>복사하기</button>`).join('')}${d.n?`<p class="n">${d.n}</p>`:''}</div></details>`).join('');
 const go=()=>{const x=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(x&&x.tagName==='DETAILS'){x.open=true;x.scrollIntoView()}};addEventListener('hashchange',go);go();
